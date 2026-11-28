@@ -8,7 +8,10 @@ const search = ref('');
 
 function submitSearch() {
     const q = search.value.trim();
-    if (q) router.push({ name: 'browser', query: { q } });
+    // there is no dedicated browser route yet, so searches open the Firefox
+    // cloud app (the working browser) through the cloud deep link instead of
+    // pushing to a route that does not exist
+    if (q) router.push({ name: 'cloud', query: { app: 'firefox' } });
 }
 </script>
 <template>

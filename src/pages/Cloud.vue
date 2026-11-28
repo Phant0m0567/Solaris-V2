@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { Maximize, RefreshCw } from '@lucide/vue';
 
 type CloudApp = {
@@ -9,6 +10,7 @@ type CloudApp = {
   image: string;
 };
 
+const route = useRoute();
 const apps = ref<CloudApp[]>([]);
 const isLoading = ref(true);
 const loadError = ref('');
@@ -53,6 +55,11 @@ async function loadApps() {
       throw new Error('Cloud app catalog contains an invalid entry');
     }
     apps.value = parsedApps;
+
+    // deep link: /cloud?app=<id> opens that app as soon as the catalog loads
+    const appId = typeof route.query.app === 'string' ? route.query.app : '';
+    const linkedApp = appId ? parsedApps.find((app) => app.id === appId) : undefined;
+    if (linkedApp) selectedApp.value = linkedApp;
   } catch (error) {
     console.error('Failed to load cloud app catalog:', error);
     loadError.value = 'Could not load cloud apps. Try refreshing.';
@@ -509,3 +516,4 @@ function openRandomApp() {
   }
 }
 </style>
+
