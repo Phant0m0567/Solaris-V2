@@ -101,13 +101,13 @@ function openRandomApp() {
         <input
           id="cloudSearch"
           v-model="search"
-          class="lumin-search"
+          class="cloudSearch"
           type="search"
           placeholder="Search..."
           autocomplete="off"
         />
         <button
-          class="lumin-btn"
+          class="cloudBtn"
           type="button"
           :disabled="isLoading || filteredApps.length === 0"
           @click="openRandomApp"
@@ -119,19 +119,19 @@ function openRandomApp() {
         <button
           v-for="app in filteredApps"
           :key="app.id"
-          class="lumin-card"
+          class="cloudCard"
           type="button"
           :aria-label="`Open ${app.name}`"
           @click="launchApp(app)"
         >
           <img
-            class="lumin-card-image"
+            class="cloudCardImage"
             :src="app.image"
             alt=""
             draggable="false"
           />
-          <div class="lumin-card-overlay">
-            <span class="lumin-card-title">{{ app.name }}</span>
+          <div class="cloudCardOverlay">
+            <span class="cloudCardTitle">{{ app.name }}</span>
           </div>
         </button>
         <p v-if="filteredApps.length === 0" class="cloudNoResults" role="status">
@@ -228,7 +228,7 @@ function openRandomApp() {
   border: 0;
 }
 
-.lumin-search {
+.cloudSearch {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
@@ -244,18 +244,18 @@ function openRandomApp() {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.lumin-search::placeholder {
+.cloudSearch::placeholder {
   color: var(--sg-text-muted);
 }
 
-.lumin-search:focus {
+.cloudSearch:focus {
   outline: none;
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--sg-accent) 28%, transparent),
     0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
-.lumin-btn {
+.cloudBtn {
   height: 48px;
   padding: 0 20px;
   border: 2px solid var(--sg-accent);
@@ -268,20 +268,14 @@ function openRandomApp() {
   cursor: pointer;
 }
 
-.lumin-btn:focus-visible {
+.cloudBtn:focus-visible {
   outline: 2px solid var(--sg-accent-light);
   outline-offset: 2px;
 }
 
-.lumin-btn:disabled {
+.cloudBtn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
-}
-
-.cloudStatus {
-  margin: 8px 0;
-  color: var(--sg-text-muted);
-  text-align: center;
 }
 
 .cloudGrid {
@@ -290,7 +284,7 @@ function openRandomApp() {
   gap: 12px;
 }
 
-.lumin-card {
+.cloudCard {
   position: relative;
   display: block;
   min-width: 0;
@@ -309,7 +303,7 @@ function openRandomApp() {
   transition: transform 0.16s ease-out, border-color 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
-.lumin-card-image {
+.cloudCardImage {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -317,20 +311,20 @@ function openRandomApp() {
   object-fit: cover;
 }
 
-.lumin-card:hover:not(:disabled),
-.lumin-card:focus-visible:not(:disabled) {
+.cloudCard:hover:not(:disabled),
+.cloudCard:focus-visible:not(:disabled) {
   transform: translateY(-3px) scale(1.03);
   border-color: var(--sg-accent);
   box-shadow: 0 10px 22px var(--sg-shadow-strong);
   outline: none;
 }
 
-.lumin-card:disabled {
+.cloudCard:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
-.lumin-card-overlay {
+.cloudCardOverlay {
   position: absolute;
   inset: auto 0 0;
   padding: 20px 12px 12px;
@@ -339,12 +333,12 @@ function openRandomApp() {
   transition: opacity 0.16s ease-out;
 }
 
-.lumin-card:hover:not(:disabled) .lumin-card-overlay,
-.lumin-card:focus-visible:not(:disabled) .lumin-card-overlay {
+.cloudCard:hover:not(:disabled) .cloudCardOverlay,
+.cloudCard:focus-visible:not(:disabled) .cloudCardOverlay {
   opacity: 1;
 }
 
-.lumin-card-title {
+.cloudCardTitle {
   font-size: 12px;
 }
 
@@ -477,22 +471,22 @@ function openRandomApp() {
     animation: none;
   }
 
-  .lumin-card {
+  .cloudCard {
     transition: none;
   }
 
-  .lumin-card-overlay {
+  .cloudCardOverlay {
     transition: none;
   }
 
-  .lumin-card:hover,
-  .lumin-card:focus-visible {
+  .cloudCard:hover,
+  .cloudCard:focus-visible {
     transform: none;
   }
 }
 
 @media (hover: none) {
-  .lumin-card-overlay {
+  .cloudCardOverlay {
     opacity: 1;
   }
 }
