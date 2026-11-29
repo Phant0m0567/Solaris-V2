@@ -20,7 +20,7 @@ const router = createRouter({
       component: () => import('@/pages/Watch.vue'),
     },
     {
-      path: '/cloud/',
+      path: '/cloud',
       name: 'cloud',
       component: () => import('@/pages/Cloud.vue'),
     },
