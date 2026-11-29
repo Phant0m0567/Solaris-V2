@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { GamepadDirectional } from '@lucide/vue';
 import { House } from '@lucide/vue';
-import { Globe } from '@lucide/vue';
 import { Bot } from '@lucide/vue';
 import { MessageSquare } from '@lucide/vue';
 import { Settings } from '@lucide/vue';
@@ -26,12 +25,9 @@ import { RouterLink } from 'vue-router';
         <GamepadDirectional />
       </RouterLink>
 
-      <button type="button" class="sg-rail-btn" aria-label="Browser">
-        <Globe />
-      </button>
-      <button type="button" class="sg-rail-btn" aria-label="Watch">
+      <RouterLink to="/watch" class="sg-rail-btn" exact-active-class="active" aria-label="Watch">
          <Play />
-      </button>
+      </RouterLink>
 
       <button type="button" class="sg-rail-btn" aria-label="Music">
          <EighthNote />

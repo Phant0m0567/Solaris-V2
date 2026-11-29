@@ -1,24 +1,11 @@
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { siDiscord } from 'simple-icons';
-
-const router = useRouter();
-const search = ref('');
-
-function submitSearch() {
-    const q = search.value.trim();
-    if (q) router.push({ name: 'browser', query: { q } });
-}
 </script>
 <template>
     <div class="homePage">
         <div class="titleArea">
             <h1 class="siteTitle">Solaris  <span>V2</span></h1>
         </div>
-        <form id="homepageSearchbar" class="homepageSearchbar" @submit.prevent="submitSearch">
-            <input id="browserAddress" v-model="search" type="text" placeholder="Search the web..." />
-        </form>
         <a
             class="discordInvite"
             href="https://discord.gg/V4ecAG3B7B"
@@ -133,66 +120,11 @@ function submitSearch() {
     }
   }
 
-  @keyframes searchbarAnim {
-    from {
-      width: 100%;
-    }
-
-    to {
-      width: 106%;
-    }
-  }
-
-  .homepageSearchbar {
-    display: grid;
-    justify-items: center;
-    width: min(640px, 92%);
-    animation: fadeIn 200ms ease-out 200ms both;
-  }
-
-  .homepageSearchbar input {
-    box-sizing: border-box;
-    width: 100%;
-    height: 60px;
-    padding: 0 22px;
-    border: 1px solid var(--sg-border);
-    border-radius: 16px;
-    background: var(--sg-surface-raised);
-    color: var(--sg-text);
-    font-size: clamp(16px, 1.4vw, 19px);
-    text-align: center;
-    outline: none;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-    transition: width 220ms ease-out;
-  }
-
-  .homepageSearchbar:hover input {
-    width: 106%;
-    animation: searchbarAnim 200ms ease-out;
-  }
-
-  .homepageSearchbar input::placeholder {
-    color: var(--sg-text-muted);
-  }
-
-  .homepageSearchbar input:focus {
-    border-color: var(--sg-accent);
-    box-shadow:
-      0 0 0 3px color-mix(in srgb, var(--sg-accent) 28%, transparent),
-      0 6px 16px rgba(0, 0, 0, 0.22);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .titleArea,
-    .homepageSearchbar,
     .discordInvite,
-    .siteTitle span,
-    .homepageSearchbar input {
+    .siteTitle span {
       animation: none;
-    }
-
-    .homepageSearchbar:hover input {
-      width: 100%;
     }
   }
 </style>
