@@ -29,9 +29,10 @@ import { RouterLink } from 'vue-router';
       <button type="button" class="sg-rail-btn" aria-label="Browser">
         <Globe />
       </button>
-      <button type="button" class="sg-rail-btn" aria-label="Watch">
+
+      <RouterLink to="/watch" class="sg-rail-btn" exact-active-class="active" aria-label="Watch">
          <Play />
-      </button>
+      </RouterLink>
 
       <button type="button" class="sg-rail-btn" aria-label="Music">
          <EighthNote />
@@ -49,16 +50,8 @@ import { RouterLink } from 'vue-router';
       <button type="button" class="sg-rail-btn" aria-label="VMs">
         <MonitorCloud />
       </button>
-      <RouterLink to="/cloud/" custom v-slot="{ href, isExactActive }">
-        <a
-          :href="href"
-          class="sg-rail-btn"
-          :class="{ active: isExactActive }"
-          aria-label="Cloud"
-          @click="isExactActive && $event.preventDefault()"
-        >
-          <Cloud />
-        </a>
+      <RouterLink to="/cloud" class="sg-rail-btn" exact-active-class="active" aria-label="Cloud">
+        <Cloud />
       </RouterLink>
 
       <button type="button" class="sg-rail-btn" aria-label="Settings">
